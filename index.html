@@ -202,8 +202,67 @@ function setVisualMode(where,mode,button){if(where!=='lesson')return;visualModes
 function refreshVisual(where){if(where!=='lesson')return;let target=document.getElementById('lessonVisual');if(!target)return;target.innerHTML=buildVisual(visualModes.lesson,visualTopic);let parent=target.closest('.visual-lab');if(parent)parent.querySelectorAll('.visual-tabs:not(.theory-tabs) button').forEach((b,i)=>b.classList.toggle('active',(i===0?'macro':'micro')===visualModes.lesson));}
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{let key=el.getAttribute('data-i18n');if(translations[lang][key])el.innerHTML=translations[lang][key]});document.getElementById('langBtn').innerText=t('langButton');document.getElementById('soundBtn').innerText=soundOn?t('soundOn'):t('soundOff');updateHomeStatus();if(!document.getElementById('gameView').classList.contains('hidden')&&questions.length)renderQuestion(false);if(!document.getElementById('teacherView').classList.contains('hidden'))renderTeacher()}
 function toggleLanguage(){lang=lang==='id'?'en':'id';applyLang();refreshVisual('lesson');say(lang==='id'?'Bahasa Indonesia dipilih':'English selected')}
-let musicTimer=null,musicStep=0,musicCtx=null;
-function startMusic(){if(!soundOn||musicTimer)return;try{musicCtx=new(window.AudioContext||window.webkitAudioContext)();const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];musicStep=0;musicTimer=setInterval(()=>{if(!soundOn||!musicCtx)return;let o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type='sine';o.frequency.value=notes[musicStep%notes.length];g.gain.setValueAtTime(.0001,musicCtx.currentTime);g.gain.exponentialRampToValueAtTime(.018,musicCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,musicCtx.currentTime+.34);o.connect(g);g.connect(musicCtx.destination);o.start();o.stop(musicCtx.currentTime+.36);musicStep++},390)}catch(e){}}
+let musicTimer=null,musicStep=0,musicCtx=null,musicMaster=null;
+function startMusic(){
+ if(!soundOn||musicTimer)return;
+ try{
+  musicCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(musicCtx.state==='suspended')musicCtx.resume();
+  musicMaster=musicCtx.createGain();
+  musicMaster.gain.value=.88;
+  musicMaster.connect(musicCtx.destination);
+  musicStep=0;
+  const chords=[
+   [261.63,329.63,392.00], // C
+   [196.00,246.94,293.66], // G
+   [220.00,261.63,329.63], // Am
+   [174.61,220.00,261.63]  // F
+  ];
+  const bass=[65.41,49.00,55.00,43.65];
+  const lead=[523.25,659.25,783.99,659.25,587.33,659.25,783.99,1046.50,
+              987.77,783.99,659.25,587.33,523.25,587.33,659.25,783.99];
+  const tone=(freq,type,vol,dur,when)=>{
+   const o=musicCtx.createOscillator(),g=musicCtx.createGain();
+   o.type=type;o.frequency.setValueAtTime(freq,when);
+   g.gain.setValueAtTime(.0001,when);
+   g.gain.exponentialRampToValueAtTime(vol,when+.018);
+   g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+   o.connect(g);g.connect(musicMaster);o.start(when);o.stop(when+dur+.025);
+  };
+  const kick=(when)=>{
+   const o=musicCtx.createOscillator(),g=musicCtx.createGain();
+   o.type='sine';o.frequency.setValueAtTime(125,when);
+   o.frequency.exponentialRampToValueAtTime(48,when+.14);
+   g.gain.setValueAtTime(.34,when);g.gain.exponentialRampToValueAtTime(.0001,when+.16);
+   o.connect(g);g.connect(musicMaster);o.start(when);o.stop(when+.17);
+  };
+  const snare=(when)=>{
+   const n=Math.floor(musicCtx.sampleRate*.11),buf=musicCtx.createBuffer(1,n,musicCtx.sampleRate),d=buf.getChannelData(0);
+   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+   const src=musicCtx.createBufferSource(),g=musicCtx.createGain(),f=musicCtx.createBiquadFilter();
+   src.buffer=buf;f.type='highpass';f.frequency.value=1200;
+   g.gain.setValueAtTime(.13,when);g.gain.exponentialRampToValueAtTime(.0001,when+.11);
+   src.connect(f);f.connect(g);g.connect(musicMaster);src.start(when);src.stop(when+.12);
+  };
+  musicTimer=setInterval(()=>{
+   if(!soundOn||!musicCtx)return;
+   const step=musicStep%32,bar=Math.floor(step/8)%4,beatInBar=step%8,now=musicCtx.currentTime;
+   // Bright, adventurous lead motif with a little variation
+   if(step%2===0)tone(lead[(step/2)%16],'triangle',.105,.19,now);
+   // Warm chord stabs support the melody without making it muddy
+   if(beatInBar===0||beatInBar===4){
+    chords[bar].forEach((f,i)=>tone(f,'sawtooth',.027,.34,now));
+   }
+   // Driving bass and arcade-style kick/snare rhythm
+   if(beatInBar===0||beatInBar===4)tone(bass[bar],'triangle',.19,.36,now);
+   if(beatInBar===0||beatInBar===2||beatInBar===4||beatInBar===6)kick(now);
+   if(beatInBar===2||beatInBar===6)snare(now);
+   // light high percussion on offbeats
+   if(beatInBar%2===1)tone(1500,'square',.012,.035,now);
+   musicStep++;
+  },200);
+ }catch(e){}
+}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(musicCtx){musicCtx.close().catch(()=>{});musicCtx=null}}
 function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').innerText=soundOn?t('soundOn'):t('soundOff');if(soundOn){beep(660,.09);startMusic()}else stopMusic()}
 function beep(freq=560,dur=.12){if(!soundOn)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=.045;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.stop(c.currentTime+dur);o.onended=()=>c.close()}catch(e){}}
@@ -268,7 +327,7 @@ function showLastResult(){if(!lastResult){let r=getRecords();if(r.length)lastRes
 function replay(){if(getAttemptCount(student.name,student.cls)>=3){toast('Kesempatan bermain sudah habis (3/3).');return}startProfile()}
 function confirmExit(){document.getElementById('modalRoot').innerHTML='<div class="modal-back"><div class="modal"><h2>'+t('exitGame')+'</h2><p>'+t('exitConfirm')+'</p><div class="modal-actions"><button class="light" onclick="closeModal()">'+t('stay')+'</button><button class="danger" onclick="closeModal();goHome()">'+t('yesExit')+'</button></div></div></div>'}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
-function openTeacher(){let pass=prompt(lang==='id'?'Masukkan sandi guru:':'Enter teacher password:');if(pass===null)return;if(pass!=='GuruKimia2026'){toast(lang==='id'?'Sandi salah. Akses ditolak.':'Incorrect password. Access denied.');return}hideAll();document.getElementById('teacherView').classList.remove('hidden');renderTeacher();window.scrollTo({top:0,behavior:'smooth'})}
+function openTeacher(){let pass=prompt(lang==='id'?'Masukkan sandi guru:':'Enter teacher password:');if(pass===null)return;if(pass!=='ABQ-GuruXI26'){toast(lang==='id'?'Sandi salah. Akses ditolak.':'Incorrect password. Access denied.');return}hideAll();document.getElementById('teacherView').classList.remove('hidden');renderTeacher();window.scrollTo({top:0,behavior:'smooth'})}
 function renderTeacher(){let rec=getRecords();document.getElementById('totalAttempts').textContent=rec.length;document.getElementById('averageScore').textContent=rec.length?Math.round(rec.reduce((s,r)=>s+(r.score||0),0)/rec.length):0;document.getElementById('needsPractice').textContent=rec.filter(r=>(r.score||0)<=75).length;let topics={Arrhenius:0,'Brønsted–Lowry':0,Lewis:0},total={Arrhenius:0,'Brønsted–Lowry':0,Lewis:0};rec.forEach(r=>(r.answers||[]).forEach(a=>{if(topics[a.topic]!==undefined){total[a.topic]++;if(!a.isCorrect)topics[a.topic]++}}));let box=document.getElementById('errorTopics');box.innerHTML='';Object.keys(topics).forEach(topic=>{let title=topic==='Arrhenius'?t('topicArr'):topic==='Lewis'?t('topicLewis'):t('topicBron');let d=document.createElement('div');d.className='card';d.innerHTML='<div class="tiny">'+escapeHtml(title)+'</div><div style="font-size:2rem;font-weight:950;color:#be123c">'+topics[topic]+'</div><p>'+ (lang==='id'?'jawaban salah dari ':'incorrect answers out of ')+total[topic]+'</p><div class="progress"><span style="width:'+(total[topic]?topics[topic]/total[topic]*100:0)+'%;background:#fb7185"></span></div>';box.appendChild(d)});let wrap=document.getElementById('recordsTable');if(!rec.length){wrap.innerHTML='<div class="empty">'+t('noRecords')+'</div>';return}let html='<table><thead><tr><th>'+t('studentLabel')+'</th><th>'+t('classLabelTable')+'</th><th>'+t('scoreLabel')+'</th><th>'+t('correctLabel')+'/'+t('questions')+'</th><th>'+t('dateLabel')+'</th><th>'+t('actions')+'</th></tr></thead><tbody>';rec.slice().reverse().forEach((r,idx)=>{let actual=rec.length-1-idx;html+='<tr><td><b>'+escapeHtml(r.name)+'</b></td><td>'+escapeHtml(r.cls)+'</td><td><b>'+r.score+'/100</b></td><td>'+(r.correct||0)+'/'+(r.total||12)+'</td><td>'+new Date(r.date).toLocaleDateString(lang==='id'?'id-ID':'en-US')+'</td><td><button class="secondary" style="padding:7px 10px" onclick="viewRecord('+actual+')">'+t('actions')+'</button></td></tr>'});html+='</tbody></table><p class="teacher-tip">'+t('exportNote')+'</p>';wrap.innerHTML=html}
 function viewRecord(index){let r=getRecords()[index];if(!r)return;let detail=(r.answers||[]).map((a,i)=>(i+1)+'. '+(a.isCorrect?'BENAR':'SALAH')+' | '+a.topic+'\n'+a.question+'\n'+t('reviewCorrect')+': '+a.selectedText+'\n'+t('reviewExpected')+': '+a.correctText+'\n'+t('explanation')+': '+a.explanation).join('\n\n');document.getElementById('modalRoot').innerHTML='<div class="modal-back"><div class="modal"><h2>'+escapeHtml(r.name)+' • '+r.score+'/100</h2><p>'+escapeHtml(r.cls)+' | '+new Date(r.date).toLocaleString()+'</p><div style="white-space:pre-wrap;line-height:1.6;font-size:.9rem;max-height:55vh;overflow:auto">'+escapeHtml(detail)+'</div><div class="modal-actions"><button class="primary" onclick="closeModal()">Tutup</button></div></div></div>'}
 function exportCSV(){let rec=getRecords();if(!rec.length){toast(t('noRecords'));return}let rows=[['Nama','Kelas','Tanggal','Nilai','Benar','Total','Level','Tujuan Pembelajaran','Topik','Pertanyaan','Jawaban murid','Jawaban benar','Status','Pembahasan']];rec.forEach(r=>(r.answers||[]).forEach(a=>rows.push([r.name,r.cls,new Date(r.date).toLocaleString(),r.score,r.correct,r.total,a.level,a.objective||'',a.topic,a.question,a.selectedText,a.correctText,a.isCorrect?'Benar':'Salah',a.explanation])));let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekap_acid_base_quest.csv';a.click();URL.revokeObjectURL(url);toast(t('csvDone'))}
