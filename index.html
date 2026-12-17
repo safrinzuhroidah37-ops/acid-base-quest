@@ -14,6 +14,34 @@
 .lesson-video{margin:24px 0;padding:clamp(16px,3vw,24px);border:1px solid #c7d2fe;border-radius:22px;background:linear-gradient(135deg,#eef2ff,#f0f9ff)}.video-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:16px}.video-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:14px;background:#4338ca;color:white;font-size:1.05rem}.video-heading h3{margin:0 0 5px!important;color:#172554}.video-heading p{margin:0;color:#475569;line-height:1.65}.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#0f172a;box-shadow:0 10px 24px #1e293b22}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-fallback{font-size:.9rem;color:#475569;margin:12px 0 0}.video-fallback a{color:#3730a3;font-weight:800;text-decoration:underline}
 
 .video-card{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:16px;margin:14px 0}.video-card h4{margin:0 0 6px;color:#172554}.video-card p{margin:0 0 12px;color:#475569;line-height:1.6}.video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0f172a}.video-fallback{font-size:.9rem;color:#475569;margin:12px 0 0;line-height:1.6}
+
+/* Mini game Lab Match */
+.match-game{margin:26px 0;padding:22px;border:1px solid #bfdbfe;border-radius:22px;background:linear-gradient(135deg,#eff6ff,#f5f3ff)}
+.match-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.match-head h3{margin:0;color:#172554}.match-instruction{color:#475569;line-height:1.6;margin:8px 0 16px}
+.match-bank{display:flex;flex-wrap:wrap;gap:10px;padding:14px;background:#ffffffb8;border:1px dashed #93c5fd;border-radius:16px;min-height:82px}
+.match-chip{background:white;border:2px solid #c7d2fe;border-radius:13px;padding:11px 14px;font-weight:800;color:#312e81;cursor:grab;user-select:none;touch-action:manipulation;box-shadow:0 4px 10px #1e3a8a10}
+.match-chip.selected{outline:3px solid #f59e0b;border-color:#f59e0b;background:#fffbeb}
+.match-chip.used{opacity:.35;cursor:default;text-decoration:line-through}
+.match-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.match-target{background:#fff;border:2px dashed #94a3b8;border-radius:16px;padding:14px;min-height:150px;transition:.15s}
+.match-target.over,.match-target.selected-target{border-color:#6366f1;background:#eef2ff}
+.match-target h4{margin:0 0 10px;color:#172554}.match-target small{display:block;color:#64748b;margin-bottom:10px}
+.match-target .match-placed{display:flex;flex-wrap:wrap;gap:7px}
+.match-placed span{font-size:.82rem;background:#dcfce7;color:#166534;border-radius:9px;padding:7px 9px;font-weight:800}
+.match-status{margin-top:14px;padding:12px 14px;border-radius:13px;background:#e0e7ff;color:#3730a3;font-weight:700;line-height:1.5}
+.match-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+@media(max-width:760px){.match-targets{grid-template-columns:1fr}.match-target{min-height:105px}}
+
+
+/* Lewis Builder: interactive electron-pair assembly */
+.lewis-builder{margin:24px 0;padding:clamp(16px,3vw,25px);border:1px solid #c4b5fd;border-radius:22px;background:linear-gradient(135deg,#f5f3ff,#ecfeff)}
+.lewis-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lewis-head h3{margin:0;color:#312e81}.lewis-intro{color:#475569;line-height:1.65}.lewis-missions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.lewis-missions button{background:#fff;border:1px solid #c7d2fe;color:#3730a3}.lewis-missions button.active{background:#3730a3;color:#fff}.lewis-board{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:16px 0}.lewis-reagent{background:#fff;border:2px solid #dbeafe;border-radius:18px;padding:16px;text-align:center;min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:9px}.lewis-reagent h4{margin:0;color:#1e3a8a}.lewis-structure{font-family:ui-monospace,monospace;font-size:clamp(1.15rem,3vw,1.65rem);font-weight:900;color:#172554;line-height:1.5;white-space:pre-line}.lewis-role{font-size:.86rem;color:#64748b}.lewis-plus{align-self:center;font-size:1.7rem;font-weight:900;color:#64748b}.lewis-donor{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fef3c7;border:2px dashed #f59e0b;color:#92400e;border-radius:15px;padding:12px 16px;font-weight:900;cursor:grab;touch-action:manipulation}.lewis-donor.selected{outline:3px solid #f59e0b;background:#fde68a}.lewis-drop{border:2px dashed #8b5cf6;border-radius:16px;padding:12px;background:#faf5ff;color:#5b21b6;font-weight:800;min-height:60px;display:grid;place-items:center;cursor:pointer}.lewis-drop.over{background:#ede9fe;border-color:#6d28d9}.lewis-product{background:#ecfdf5;border:2px solid #86efac;border-radius:18px;padding:16px;text-align:center;margin-top:12px}.lewis-product .lewis-structure{color:#166534}.lewis-status{padding:13px 15px;background:#e0e7ff;color:#3730a3;border-radius:14px;margin-top:12px;line-height:1.55}.lewis-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.lewis-hint{font-size:.88rem;color:#64748b;margin-top:8px}
+.electron-game-grid{display:grid;grid-template-columns:1fr 46px 1fr;gap:12px;align-items:stretch;margin:16px 0}.electron-card{background:#fff;border:2px solid #c7d2fe;border-radius:20px;padding:17px;text-align:center;min-width:0}.electron-card h4{margin:0 0 8px;color:#1e3a8a}.atom-sketch{height:150px;max-width:230px;margin:8px auto;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#eff6ff,#fff 70%);border-radius:18px}.atom-center,.acceptor-atom{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#dbeafe;border:3px solid #2563eb;color:#1e3a8a;font-size:1.7rem;font-weight:1000;z-index:2}.atom-bond{position:absolute;font-weight:900;color:#334155;background:#fff;padding:2px 7px}.bond-top{top:5px;left:calc(50% - 12px)}.bond-left{left:13px;top:66px}.bond-right{right:13px;top:66px}.lone-pair{position:absolute;top:43px;left:calc(50% + 30px);font-size:1.35rem;font-weight:1000;color:#d97706;letter-spacing:3px}.electron-tray{margin-top:12px;padding:12px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:15px}.tray-label{display:block;font-size:.82rem;color:#92400e;font-weight:800;margin-bottom:9px}.electron-pieces{display:flex;justify-content:center;gap:18px}.electron-piece{width:48px;height:48px;padding:0;border-radius:50%;background:#fbbf24;color:#78350f;border:3px solid #d97706;font-weight:1000;font-size:1rem;box-shadow:0 4px 0 #b45309;touch-action:none}.electron-piece.selected{outline:4px solid #fb923c;transform:translateY(-4px)}.electron-piece.used{opacity:.22;filter:grayscale(1);pointer-events:none;box-shadow:none}.electron-arrow{display:grid;place-items:center;font-size:2rem;color:#7c3aed}.acceptor-visual{min-height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#f5f3ff;border-radius:18px;padding:13px}.acceptor-atom{background:#ede9fe;border-color:#7c3aed;color:#5b21b6}.electron-slots{display:flex;gap:14px;justify-content:center}.electron-slot{width:44px;height:44px;border-radius:50%;padding:0;background:#fff;border:2px dashed #8b5cf6;color:#7c3aed;font-size:1.5rem;display:grid;place-items:center}.electron-slot.over{background:#ddd6fe;border-style:solid}.electron-slot.filled{background:#fbbf24;border:2px solid #d97706;color:#78350f;font-size:1rem}.octet-meter{width:min(100%,240px);text-align:left}.octet-meter span{font-size:.78rem;color:#64748b}.octet-meter b{float:right;color:#5b21b6}.octet-track{height:9px;border-radius:99px;background:#ddd6fe;overflow:hidden;margin-top:6px}.octet-track span{display:block;width:75%;height:100%;background:linear-gradient(90deg,#8b5cf6,#22c55e);border-radius:99px;transition:width .25s}.slot-instruction{font-size:.82rem;color:#64748b;margin:9px 0 0}
+@media(max-width:680px){.electron-game-grid{grid-template-columns:1fr;gap:8px}.electron-arrow{transform:rotate(90deg);font-size:1.6rem}.electron-card{padding:14px}.atom-sketch{height:130px}}
+
+@media(max-width:650px){.lewis-board{grid-template-columns:1fr;gap:8px}.lewis-plus{padding:0}.lewis-reagent{min-height:125px}}
+
 </style>
 </head>
 <body>
@@ -52,6 +80,40 @@
       <div class="concept"><strong>🔁 2. Brønsted–Lowry</strong><p data-i18n="bronsted">Asam adalah donor proton (H⁺), sedangkan basa adalah akseptor proton (H⁺).</p><div class="example"><b>Contoh</b><br>HCl + H₂O → H₃O⁺ + Cl⁻<br>HCl memberi H⁺, H₂O menerima H⁺.</div></div>
       <div class="concept"><strong>🧲 3. Lewis</strong><p data-i18n="lewis">Asam menerima pasangan elektron, sedangkan basa menyumbangkan pasangan elektron untuk membentuk ikatan.</p><div class="example"><b>Contoh</b><br>BF₃ + NH₃ → F₃B←NH₃<br>BF₃ menerima pasangan elektron dari NH₃.</div></div>
     </div>
+
+<section class="match-game" id="matchGame">
+  <div class="match-head"><h3>🎮 Lab Match: Pasangkan Konsep!</h3><span class="pill">Mini Game • 6 kartu</span></div>
+  <p class="match-instruction">Seret kartu konsep ke kotak teori yang sesuai. Jika menggunakan HP, ketuk kartu terlebih dahulu, lalu ketuk kotak tujuan. Pasangkan dua konsep pada setiap teori.</p>
+  <div class="match-bank" id="matchBank" aria-label="Kartu konsep"></div>
+  <div class="match-targets">
+    <div class="match-target" data-target="arr" ondragover="matchDragOver(event)" ondragleave="matchDragLeave(event)" ondrop="matchDrop(event,'arr')" onclick="matchTapTarget('arr')"><h4>🔬 Arrhenius</h4><small>Fokus pada ion dalam air</small><div class="match-placed" id="placed-arr"></div></div>
+    <div class="match-target" data-target="bron" ondragover="matchDragOver(event)" ondragleave="matchDragLeave(event)" ondrop="matchDrop(event,'bron')" onclick="matchTapTarget('bron')"><h4>🔁 Brønsted–Lowry</h4><small>Fokus pada perpindahan proton</small><div class="match-placed" id="placed-bron"></div></div>
+    <div class="match-target" data-target="lewis" ondragover="matchDragOver(event)" ondragleave="matchDragLeave(event)" ondrop="matchDrop(event,'lewis')" onclick="matchTapTarget('lewis')"><h4>🧲 Lewis</h4><small>Fokus pada pasangan elektron</small><div class="match-placed" id="placed-lewis"></div></div>
+  </div>
+  <div class="match-status" id="matchStatus" aria-live="polite">🎯 Cocokkan semua kartu untuk menyelesaikan misi mini game!</div>
+  <div class="match-actions"><button class="primary" onclick="checkMatchGame()">Periksa Jawaban</button><button class="secondary" onclick="resetMatchGame()">Acak & Ulangi ↻</button></div>
+</section>
+
+
+<section class="lewis-builder" id="lewisBuilder">
+  <div class="lewis-head"><h3>⚛️ Lewis Electron Lab: Lengkapi Oktet!</h3><span class="pill">Mini Game • Geser Elektron</span></div>
+  <p class="lewis-intro">Sekarang kamu menjadi penyusun struktur Lewis! <b>Geser satu elektron setiap kali</b> dari pasangan elektron bebas basa Lewis ke ruang kosong pada asam Lewis. Setelah dua elektron berpindah, ikatan kovalen koordinasi terbentuk dan atom penerima mencapai kestabilan (oktet; untuk H mencapai duplet).</p>
+  <div class="lewis-missions" role="group" aria-label="Pilih misi Lewis">
+    <button type="button" class="active" id="lewisMission0" onclick="setLewisMission(0)">Misi 1 · BF₃ + NH₃</button>
+    <button type="button" id="lewisMission1" onclick="setLewisMission(1)">Misi 2 · H⁺ + NH₃</button>
+    <button type="button" id="lewisMission2" onclick="setLewisMission(2)">Misi 3 · AlCl₃ + Cl⁻</button>
+  </div>
+  <div class="electron-game-grid">
+    <div class="electron-card donor-card"><h4 id="lewisDonorName">Basa Lewis · NH₃</h4><div class="atom-sketch" id="lewisDonorStructure"><div class="atom-center">N</div><span class="atom-bond bond-top">H</span><span class="atom-bond bond-left">H</span><span class="atom-bond bond-right">H</span><span class="lone-pair">••</span></div><p class="lewis-role" id="lewisDonorRole">N memiliki sepasang elektron bebas (2 elektron).</p><div class="electron-tray"><span class="tray-label">Ambil elektron satu per satu:</span><div class="electron-pieces" id="lewisElectronPieces"><button class="electron-piece" draggable="true" data-electron="1" ondragstart="lewisElectronDrag(event)" onclick="selectLewisElectron(1)" aria-label="Elektron pertama">e⁻</button><button class="electron-piece" draggable="true" data-electron="2" ondragstart="lewisElectronDrag(event)" onclick="selectLewisElectron(2)" aria-label="Elektron kedua">e⁻</button></div></div></div>
+    <div class="electron-arrow">➜</div>
+    <div class="electron-card acceptor-card"><h4 id="lewisAcceptorName">Asam Lewis · BF₃</h4><p class="lewis-role" id="lewisAcceptorRole">Atom B memiliki 6 elektron di sekelilingnya dan membutuhkan 2 elektron untuk mencapai oktet.</p><div class="acceptor-visual"><div class="acceptor-atom" id="lewisAcceptorAtom">B</div><div class="electron-slots" id="lewisElectronSlots"><button class="electron-slot" data-slot="1" ondragover="lewisElectronOver(event)" ondragleave="lewisElectronLeave(event)" ondrop="lewisElectronDrop(event,1)" onclick="placeSelectedElectron(1)" aria-label="Tempat elektron pertama">＋</button><button class="electron-slot" data-slot="2" ondragover="lewisElectronOver(event)" ondragleave="lewisElectronLeave(event)" ondrop="lewisElectronDrop(event,2)" onclick="placeSelectedElectron(2)" aria-label="Tempat elektron kedua">＋</button></div><div class="octet-meter"><span id="lewisCountLabel">Elektron di sekitar B</span><b id="lewisOctetCount">6 / 8</b><div class="octet-track"><span id="lewisOctetFill"></span></div></div></div><p class="slot-instruction">Letakkan elektron di dua ruang kosong (＋).</p></div>
+  </div>
+  <div class="lewis-product hidden" id="lewisProduct"><b>🎉 Struktur Lewis berhasil disusun!</b><div class="lewis-structure" id="lewisProductStructure">F₃B←NH₃</div><div id="lewisProductNote">Pasangan elektron dari N didonasikan kepada B sehingga terbentuk ikatan kovalen koordinasi.</div></div>
+  <div class="lewis-status" id="lewisStatus" aria-live="polite">🎯 Misi: pindahkan dua elektron bebas dari N pada NH₃ ke atom B pada BF₃. Geser satu per satu!</div>
+  <div class="lewis-controls"><button type="button" class="primary" onclick="checkLewisAssembly()">Periksa Struktur</button><button type="button" class="secondary" onclick="resetLewisAssembly()">Ulangi Misi ↻</button></div>
+  <p class="lewis-hint">Petunjuk: di komputer, seret bulatan e⁻ ke ruang ＋. Di HP, ketuk e⁻ lalu ketuk ruang ＋. Pada misi 1, B mencapai oktet; pada misi 2, H mencapai duplet; pada misi 3, Al mencapai oktet. Setelah dua elektron dipindahkan, tekan “Periksa Struktur” untuk melihat struktur produk lengkap.</p>
+</section>
+
 <section class="lesson-video" aria-label="Video pembelajaran teori asam basa">
       <div class="video-heading"><span class="video-icon">▶</span><div><h3 data-i18n="videoSectionTitle">🎬 Video Animasi Teori Asam–Basa</h3><p data-i18n="videoSectionDesc">Tonton animasi untuk memahami model partikel dan proses pada teori Arrhenius, Brønsted–Lowry, dan Lewis. Video ini berada di bagian materi; tidak ditampilkan saat mengerjakan soal.</p></div></div>
       <div class="video-card">
@@ -327,12 +389,113 @@ function showLastResult(){if(!lastResult){let r=getRecords();if(r.length)lastRes
 function replay(){if(getAttemptCount(student.name,student.cls)>=3){toast('Kesempatan bermain sudah habis (3/3).');return}startProfile()}
 function confirmExit(){document.getElementById('modalRoot').innerHTML='<div class="modal-back"><div class="modal"><h2>'+t('exitGame')+'</h2><p>'+t('exitConfirm')+'</p><div class="modal-actions"><button class="light" onclick="closeModal()">'+t('stay')+'</button><button class="danger" onclick="closeModal();goHome()">'+t('yesExit')+'</button></div></div></div>'}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
-function openTeacher(){let pass=prompt(lang==='id'?'Masukkan sandi guru:':'Enter teacher password:');if(pass===null)return;if(pass!=='GuruKimia2026'){toast(lang==='id'?'Sandi salah. Akses ditolak.':'Incorrect password. Access denied.');return}hideAll();document.getElementById('teacherView').classList.remove('hidden');renderTeacher();window.scrollTo({top:0,behavior:'smooth'})}
+function openTeacher(){
+ const title=lang==='id'?'Masuk Mode Guru':'Teacher Login';
+ const label=lang==='id'?'Masukkan sandi guru':'Enter teacher password';
+ const cancel=lang==='id'?'Batal':'Cancel';
+ const enter=lang==='id'?'Masuk':'Sign in';
+ document.getElementById('modalRoot').innerHTML='<div class="modal-back" id="teacherLoginBackdrop"><form class="modal" onsubmit="event.preventDefault();checkTeacherLogin()"><h2>👩‍🏫 '+title+'</h2><p>'+label+'</p><div class="field"><input id="teacherPasswordInput" type="password" autocomplete="current-password" placeholder="••••••••••••" required style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px"></div><p id="teacherLoginError" class="teacher-tip" style="color:#be123c;min-height:1.2em"></p><div class="modal-actions"><button type="button" class="light" onclick="closeModal()">'+cancel+'</button><button type="submit" class="primary">'+enter+'</button></div></form></div>';
+ const input=document.getElementById('teacherPasswordInput');if(input)input.focus();
+}
+function checkTeacherLogin(){
+ const input=document.getElementById('teacherPasswordInput');if(!input)return;
+ if(input.value!=='ABQ-GuruXI26'){const err=document.getElementById('teacherLoginError');if(err)err.textContent=lang==='id'?'Sandi salah. Silakan coba lagi.':'Incorrect password. Please try again.';input.value='';input.focus();return;}
+ closeModal();hideAll();document.getElementById('teacherView').classList.remove('hidden');renderTeacher();window.scrollTo({top:0,behavior:'smooth'});
+}
 function renderTeacher(){let rec=getRecords();document.getElementById('totalAttempts').textContent=rec.length;document.getElementById('averageScore').textContent=rec.length?Math.round(rec.reduce((s,r)=>s+(r.score||0),0)/rec.length):0;document.getElementById('needsPractice').textContent=rec.filter(r=>(r.score||0)<=75).length;let topics={Arrhenius:0,'Brønsted–Lowry':0,Lewis:0},total={Arrhenius:0,'Brønsted–Lowry':0,Lewis:0};rec.forEach(r=>(r.answers||[]).forEach(a=>{if(topics[a.topic]!==undefined){total[a.topic]++;if(!a.isCorrect)topics[a.topic]++}}));let box=document.getElementById('errorTopics');box.innerHTML='';Object.keys(topics).forEach(topic=>{let title=topic==='Arrhenius'?t('topicArr'):topic==='Lewis'?t('topicLewis'):t('topicBron');let d=document.createElement('div');d.className='card';d.innerHTML='<div class="tiny">'+escapeHtml(title)+'</div><div style="font-size:2rem;font-weight:950;color:#be123c">'+topics[topic]+'</div><p>'+ (lang==='id'?'jawaban salah dari ':'incorrect answers out of ')+total[topic]+'</p><div class="progress"><span style="width:'+(total[topic]?topics[topic]/total[topic]*100:0)+'%;background:#fb7185"></span></div>';box.appendChild(d)});let wrap=document.getElementById('recordsTable');if(!rec.length){wrap.innerHTML='<div class="empty">'+t('noRecords')+'</div>';return}let html='<table><thead><tr><th>'+t('studentLabel')+'</th><th>'+t('classLabelTable')+'</th><th>'+t('scoreLabel')+'</th><th>'+t('correctLabel')+'/'+t('questions')+'</th><th>'+t('dateLabel')+'</th><th>'+t('actions')+'</th></tr></thead><tbody>';rec.slice().reverse().forEach((r,idx)=>{let actual=rec.length-1-idx;html+='<tr><td><b>'+escapeHtml(r.name)+'</b></td><td>'+escapeHtml(r.cls)+'</td><td><b>'+r.score+'/100</b></td><td>'+(r.correct||0)+'/'+(r.total||12)+'</td><td>'+new Date(r.date).toLocaleDateString(lang==='id'?'id-ID':'en-US')+'</td><td><button class="secondary" style="padding:7px 10px" onclick="viewRecord('+actual+')">'+t('actions')+'</button></td></tr>'});html+='</tbody></table><p class="teacher-tip">'+t('exportNote')+'</p>';wrap.innerHTML=html}
 function viewRecord(index){let r=getRecords()[index];if(!r)return;let detail=(r.answers||[]).map((a,i)=>(i+1)+'. '+(a.isCorrect?'BENAR':'SALAH')+' | '+a.topic+'\n'+a.question+'\n'+t('reviewCorrect')+': '+a.selectedText+'\n'+t('reviewExpected')+': '+a.correctText+'\n'+t('explanation')+': '+a.explanation).join('\n\n');document.getElementById('modalRoot').innerHTML='<div class="modal-back"><div class="modal"><h2>'+escapeHtml(r.name)+' • '+r.score+'/100</h2><p>'+escapeHtml(r.cls)+' | '+new Date(r.date).toLocaleString()+'</p><div style="white-space:pre-wrap;line-height:1.6;font-size:.9rem;max-height:55vh;overflow:auto">'+escapeHtml(detail)+'</div><div class="modal-actions"><button class="primary" onclick="closeModal()">Tutup</button></div></div></div>'}
 function exportCSV(){let rec=getRecords();if(!rec.length){toast(t('noRecords'));return}let rows=[['Nama','Kelas','Tanggal','Nilai','Benar','Total','Level','Tujuan Pembelajaran','Topik','Pertanyaan','Jawaban murid','Jawaban benar','Status','Pembahasan']];rec.forEach(r=>(r.answers||[]).forEach(a=>rows.push([r.name,r.cls,new Date(r.date).toLocaleString(),r.score,r.correct,r.total,a.level,a.objective||'',a.topic,a.question,a.selectedText,a.correctText,a.isCorrect?'Benar':'Salah',a.explanation])));let csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekap_acid_base_quest.csv';a.click();URL.revokeObjectURL(url);toast(t('csvDone'))}
 function clearRecords(){if(!confirm(t('confirmClear')))return;localStorage.removeItem('acidBaseQuestRecords');lastResult=null;renderTeacher();updateHomeStatus();toast(t('cleared'))}
+
+// Mini game mencocokkan konsep teori asam-basa
+const matchCards=[
+ {id:'a1',text:'Asam meningkatkan konsentrasi H⁺ dalam air',target:'arr'},
+ {id:'a2',text:'Basa meningkatkan konsentrasi OH⁻ dalam air',target:'arr'},
+ {id:'b1',text:'Asam merupakan donor proton (H⁺)',target:'bron'},
+ {id:'b2',text:'Basa merupakan akseptor proton (H⁺)',target:'bron'},
+ {id:'l1',text:'Asam menerima pasangan elektron',target:'lewis'},
+ {id:'l2',text:'Basa menyumbangkan pasangan elektron',target:'lewis'}
+];
+let matchAssignments={},matchSelected=null;
+function shuffleMatch(items){return items.slice().sort(()=>Math.random()-.5)}
+function renderMatchGame(){
+ const bank=document.getElementById('matchBank');if(!bank)return;
+ bank.innerHTML='';
+ shuffleMatch(matchCards).forEach(card=>{
+  const el=document.createElement('div');el.className='match-chip'+(matchAssignments[card.id]?' used':'');
+  el.textContent=card.text;el.draggable=!matchAssignments[card.id];el.dataset.card=card.id;
+  el.onclick=()=>selectMatchCard(card.id);
+  el.ondragstart=e=>{if(matchAssignments[card.id]){e.preventDefault();return}e.dataTransfer.setData('text/plain',card.id)};
+  bank.appendChild(el);
+ });
+ ['arr','bron','lewis'].forEach(target=>{
+  const box=document.getElementById('placed-'+target);box.innerHTML='';
+  matchCards.filter(c=>matchAssignments[c.id]===target).forEach(c=>{
+   const tag=document.createElement('span');tag.textContent=c.text;box.appendChild(tag);
+  });
+ });
+ document.querySelectorAll('.match-target').forEach(el=>el.classList.remove('selected-target'));
+}
+function selectMatchCard(id){
+ if(matchAssignments[id])return;
+ matchSelected=id;
+ document.querySelectorAll('.match-chip').forEach(el=>el.classList.toggle('selected',el.dataset.card===id));
+ document.getElementById('matchStatus').textContent='Kartu dipilih. Sekarang ketuk kotak teori yang sesuai.';
+}
+function matchTapTarget(target){
+ if(!matchSelected)return;
+ assignMatchCard(matchSelected,target);matchSelected=null;
+}
+function matchDragOver(e){e.preventDefault();e.currentTarget.classList.add('over')}
+function matchDragLeave(e){e.currentTarget.classList.remove('over')}
+function matchDrop(e,target){e.preventDefault();e.currentTarget.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)assignMatchCard(id,target)}
+function assignMatchCard(id,target){
+ const card=matchCards.find(c=>c.id===id);if(!card||matchAssignments[id])return;
+ matchAssignments[id]=target;renderMatchGame();
+ const placed=Object.keys(matchAssignments).length;
+ document.getElementById('matchStatus').textContent=placed===6?'Semua kartu sudah ditempatkan. Tekan “Periksa Jawaban” untuk melihat hasil!':`Kartu ditempatkan: ${placed}/6. Lanjutkan memasangkan kartu lainnya.`;
+ beep(620,.08);
+}
+function checkMatchGame(){
+ const total=Object.keys(matchAssignments).length;
+ if(total<6){document.getElementById('matchStatus').textContent=`Masih ada ${6-total} kartu yang belum ditempatkan. Lengkapi dahulu, ya!`;return}
+ const correct=matchCards.filter(c=>matchAssignments[c.id]===c.target).length;
+ const status=document.getElementById('matchStatus');
+ status.textContent=correct===6?`🏆 Hebat! Semua pasangan benar (${correct}/6). Kamu menguasai tiga teori asam-basa!`:`⭐ Hasilmu ${correct}/6 benar. Periksa kembali fokus masing-masing teori, lalu coba lagi.`;
+ status.style.background=correct===6?'#dcfce7':'#fffbeb';
+ status.style.color=correct===6?'#166534':'#92400e';
+ if(correct===6){beep(880,.18);setTimeout(()=>beep(1100,.2),160)}
+}
+function resetMatchGame(){
+ matchAssignments={};matchSelected=null;
+ const status=document.getElementById('matchStatus');status.textContent='🎯 Kartu diacak ulang. Ayo coba lagi!';status.style.background='#e0e7ff';status.style.color='#3730a3';
+ renderMatchGame();
+}
+
+
+// Lewis Electron Lab: learners move two individual electrons to complete the acceptor shell.
+const lewisMissions=[
+ {donor:'Basa Lewis · NH₃',donorSketch:'<div class="atom-center">N</div><span class="atom-bond bond-top">H</span><span class="atom-bond bond-left">H</span><span class="atom-bond bond-right">H</span><span class="lone-pair">••</span>',donorRole:'Atom N pada NH₃ memiliki sepasang elektron bebas (2 elektron) yang dapat didonasikan.',acceptor:'Asam Lewis · BF₃',acceptorRole:'Atom B pada BF₃ dikelilingi 6 elektron ikatan. B membutuhkan 2 elektron lagi untuk mencapai oktet.',atom:'B',start:6,goal:8,countLabel:'Elektron di sekitar B',status:'Pindahkan dua elektron dari pasangan bebas N ke atom B.',product:'       F       H\n       |       |\n   F — B ← N — H\n       |       |\n       F       H',note:'Struktur lengkap produk F₃B←NH₃ ditampilkan secara skematis: atom B terikat pada tiga atom F dan menerima pasangan elektron dari atom N. Atom N terikat pada tiga atom H serta B, sehingga terbentuk empat ikatan di sekitar N. B mencapai oktet dan terbentuk ikatan kovalen koordinasi B←N.'},
+ {donor:'Basa Lewis · NH₃',donorSketch:'<div class="atom-center">N</div><span class="atom-bond bond-top">H</span><span class="atom-bond bond-left">H</span><span class="atom-bond bond-right">H</span><span class="lone-pair">••</span>',donorRole:'Atom N pada NH₃ memiliki sepasang elektron bebas (2 elektron) untuk didonasikan.',acceptor:'Asam Lewis · H⁺',acceptorRole:'Ion H⁺ belum memiliki elektron. H membutuhkan 2 elektron untuk mencapai duplet yang stabil.',atom:'H⁺',start:0,goal:2,countLabel:'Elektron di sekitar H',status:'Pindahkan dua elektron dari N pada NH₃ menuju ion H⁺.',product:'       H\n       |\n[ H — N — H ]⁺\n       |\n       H',note:'Struktur lengkap ion amonium, NH₄⁺, ditampilkan secara skematis. Atom N menjadi atom pusat dan terikat pada empat atom H. Salah satu ikatan terbentuk ketika N pada NH₃ mendonasikan pasangan elektron bebas kepada H⁺. Setelah terbentuk, keempat ikatan N—H pada ion NH₄⁺ dipandang setara; muatan total ion adalah +1.'},
+ {donor:'Basa Lewis · Cl⁻',donorSketch:'<div class="atom-center">Cl⁻</div><span class="lone-pair" style="top:17px;left:calc(50% - 8px)">••</span><span class="lone-pair" style="top:61px;left:calc(50% + 37px)">••</span><span class="lone-pair" style="top:105px;left:calc(50% - 8px)">••</span><span class="lone-pair" style="top:61px;left:calc(50% - 61px)">••</span>',donorRole:'Ion Cl⁻ memiliki empat pasangan elektron bebas. Salah satu pasangan didonasikan kepada atom Al pada AlCl₃.',acceptor:'Asam Lewis · AlCl₃',acceptorRole:'Atom Al pada AlCl₃ dikelilingi 6 elektron ikatan dan membutuhkan 2 elektron untuk mencapai oktet.',atom:'Al',start:6,goal:8,countLabel:'Elektron di sekitar Al',status:'Pindahkan dua elektron dari Cl⁻ menuju atom Al.',product:'      Cl\n       |\nCl — Al ← :Cl⁻\n       |\n      Cl\n\nHasil: [AlCl₄]⁻',note:'Ion Cl⁻ mendonasikan satu pasangan elektron bebas kepada atom Al pada AlCl₃. Ikatan Al—Cl dari Cl⁻ ditunjukkan dengan panah menuju Al (ikatan kovalen koordinasi). Al dikelilingi empat pasangan elektron ikatan (oktet), menghasilkan ion kompleks [AlCl₄]⁻. Struktur ini merupakan gambar skematis; bentuk ruang ion AlCl₄⁻ adalah tetrahedral.'}
+];
+let lewisMissionIndex=0,lewisSelectedElectron=0,lewisPlaced=[],lewisUsedElectrons=[];
+function setLewisMission(i){lewisMissionIndex=i;document.querySelectorAll('.lewis-missions button').forEach((b,n)=>b.classList.toggle('active',n===i));resetLewisAssembly()}
+function renderLewisMission(){const m=lewisMissions[lewisMissionIndex];lewisSelectedElectron=0;lewisPlaced=[];lewisUsedElectrons=[];document.getElementById('lewisDonorName').textContent=m.donor;document.getElementById('lewisDonorStructure').innerHTML=m.donorSketch||'<div class="atom-center">N</div><span class="atom-bond bond-top">H</span><span class="atom-bond bond-left">H</span><span class="atom-bond bond-right">H</span><span class="lone-pair">••</span>';document.getElementById('lewisDonorRole').textContent=m.donorRole;document.getElementById('lewisAcceptorName').textContent=m.acceptor;document.getElementById('lewisAcceptorRole').textContent=m.acceptorRole;document.getElementById('lewisAcceptorAtom').textContent=m.atom;document.getElementById('lewisCountLabel').textContent=m.countLabel;document.getElementById('lewisOctetCount').textContent=m.start+' / '+m.goal;document.getElementById('lewisOctetFill').style.width=(m.start/m.goal*100)+'%';document.getElementById('lewisStatus').textContent='🎯 '+m.status;document.getElementById('lewisProduct').classList.add('hidden');document.querySelectorAll('.electron-piece').forEach(b=>{b.classList.remove('used','selected');b.draggable=true});document.querySelectorAll('.electron-slot').forEach(b=>{b.classList.remove('filled','over');b.textContent='＋'});}
+function selectLewisElectron(n){if(lewisUsedElectrons.includes(n))return;lewisSelectedElectron=n;document.querySelectorAll('.electron-piece').forEach(b=>b.classList.toggle('selected',Number(b.dataset.electron)===n));document.getElementById('lewisStatus').textContent='Elektron '+n+' dipilih. Sekarang ketuk salah satu ruang ＋ pada atom '+lewisMissions[lewisMissionIndex].atom+'.'}
+function lewisElectronDrag(e){const n=Number(e.currentTarget.dataset.electron);if(lewisUsedElectrons.includes(n)){e.preventDefault();return}lewisSelectedElectron=n;e.dataTransfer.setData('text/plain',String(n));}
+function lewisElectronOver(e){e.preventDefault();if(!e.currentTarget.classList.contains('filled'))e.currentTarget.classList.add('over')}
+function lewisElectronLeave(e){e.currentTarget.classList.remove('over')}
+function lewisElectronDrop(e,slot){e.preventDefault();e.currentTarget.classList.remove('over');const n=Number(e.dataTransfer.getData('text/plain'));if(n)putLewisElectron(n,slot)}
+function placeSelectedElectron(slot){if(!lewisSelectedElectron){document.getElementById('lewisStatus').textContent='Pilih atau ketuk salah satu elektron e⁻ terlebih dahulu.';return}putLewisElectron(lewisSelectedElectron,slot)}
+function putLewisElectron(n,slot){if(lewisUsedElectrons.includes(n)||lewisPlaced.includes(slot)||lewisPlaced.length>=2)return;lewisPlaced.push(slot);lewisUsedElectrons.push(n);document.querySelector('.electron-slot[data-slot="'+slot+'"]').classList.add('filled');document.querySelector('.electron-slot[data-slot="'+slot+'"]').textContent='e⁻';document.querySelector('.electron-piece[data-electron="'+n+'"]').classList.add('used');lewisSelectedElectron=0;document.querySelectorAll('.electron-piece').forEach(b=>b.classList.remove('selected'));const m=lewisMissions[lewisMissionIndex],count=Math.min(m.start+lewisPlaced.length,m.goal);document.getElementById('lewisOctetCount').textContent=count+' / '+m.goal;document.getElementById('lewisOctetFill').style.width=(count/m.goal*100)+'%';if(lewisPlaced.length===1){document.getElementById('lewisStatus').textContent='✨ Satu elektron sudah dipindahkan! Ambil elektron kedua agar pasangan elektron lengkap.'}else{document.getElementById('lewisStatus').textContent='🎉 Dua elektron sudah diterima! Tekan “Periksa Struktur” untuk melihat ikatan koordinasi.';if(typeof beep==='function')beep(760,.12)}}
+function checkLewisAssembly(){const m=lewisMissions[lewisMissionIndex];if(lewisPlaced.length<2){document.getElementById('lewisStatus').textContent='Masih kurang '+(2-lewisPlaced.length)+' elektron. Pindahkan kedua elektron agar atom penerima mencapai kestabilan.';return}document.getElementById('lewisProductStructure').textContent=m.product;document.getElementById('lewisProductNote').textContent=m.note;document.getElementById('lewisProduct').classList.remove('hidden');document.getElementById('lewisStatus').textContent='🏆 Berhasil! Kamu telah memindahkan pasangan elektron dan melengkapi '+m.atom+' menjadi '+m.goal+' elektron di sekelilingnya.';if(typeof beep==='function'){beep(880,.15);setTimeout(()=>beep(1100,.18),170)}}
+function resetLewisAssembly(){renderLewisMission()}
+
+
 applyLang();updateHomeStatus();refreshVisual('lesson');
+renderMatchGame();
+renderLewisMission();
 </script>
 
 </body>
